@@ -8,8 +8,8 @@ Official deadline: **Tuesday, July 21, 2026 at 5:00 PM Pacific / 8:00 PM Eastern
 - **Working demo:** https://jackal092927.github.io/pathfinder-agents/ (deterministic public UI; live GPT-5.6 setup in README)
 - **Public YouTube video:** https://youtu.be/hoB5-kQkIrk
 - **Codex `/feedback` Session ID:** 019f870c-54f5-7a02-91fb-4284a18eb9b6
-- **Devpost draft/project page:** [ADD URL]
-- **Submitter/team name:** [ADD NAME]
+- **Devpost project page:** https://devpost.com/software/pathfinder-w8qbuk
+- **Submitter/team name:** Jackal X. (individual)
 
 ## 1. Working project
 
@@ -41,7 +41,7 @@ Official deadline: **Tuesday, July 21, 2026 at 5:00 PM Pacific / 8:00 PM Eastern
 - [x] Explain in the audio how **Codex** was used.
 - [x] Explain in the audio how **GPT-5.6** was used.
 - [x] Verify no keys, personal information, notifications, or private tabs are visible.
-- [ ] Upload to YouTube and set visibility to **Public**.
+- [x] Upload to YouTube and set visibility to **Public**.
 - [ ] Watch the uploaded version once and verify audio, legibility, and duration.
 - [ ] Open the video URL in a private/incognito window.
 
@@ -60,8 +60,8 @@ Official deadline: **Tuesday, July 21, 2026 at 5:00 PM Pacific / 8:00 PM Eastern
 - [ ] Copy the polished sections from `docs/DEVPOST_SUBMISSION.md`.
 - [ ] Add the repository URL.
 - [ ] Add the working demo URL if available; otherwise ensure local judging steps are complete.
-- [ ] Add the public YouTube URL.
-- [ ] Add the Codex `/feedback` Session ID.
+- [x] Add the public YouTube URL.
+- [x] Add the Codex `/feedback` Session ID.
 - [ ] List technologies exactly as used in the final repository.
 - [ ] Add team members only with their correct Devpost accounts.
 - [ ] Check every required consent, eligibility, and official-rules field yourself.
@@ -73,7 +73,7 @@ Official deadline: **Tuesday, July 21, 2026 at 5:00 PM Pacific / 8:00 PM Eastern
 - [ ] The description says what works now; future ideas appear only under “What's next.”
 - [ ] No text claims that the project is deployed, submitted, institutionally approved, or tested with students unless that is true.
 - [ ] Repository, demo, and video links open without your logged-in session.
-- [ ] Save the Devpost draft.
-- [ ] Click the final **Submit** button before the deadline.
-- [ ] Confirm Devpost shows a submitted state, not merely a saved draft.
+- [x] Save the Devpost draft.
+- [x] Click the final **Submit** button before the deadline.
+- [x] Confirm Devpost shows a submitted state, not merely a saved draft.
 - [ ] Save a screenshot or confirmation URL for your records.
