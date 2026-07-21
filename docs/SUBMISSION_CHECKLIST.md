@@ -15,31 +15,32 @@ Official deadline: **Tuesday, July 21, 2026 at 5:00 PM Pacific / 8:00 PM Eastern
 
 - [ ] Install from a fresh checkout using the README instructions.
 - [ ] Confirm the app opens without relying on an uncommitted local file.
-- [ ] Confirm a full synthetic profile run reaches a final plan.
-- [ ] Confirm the interface reports `mode: live` / **Live GPT-5.6 Terra** for the recorded demonstration, not deterministic demo mode.
-- [ ] Confirm the API key is server-side and absent from source, browser output, screenshots, and commit history.
-- [ ] Confirm loading, empty-input, and API-error states are understandable.
-- [ ] Confirm no real student information is used.
+- [x] Confirm a full synthetic profile run reaches a final plan.
+- [x] Confirm the interface reports `mode: live` / **Live GPT-5.6 Terra** for the recorded demonstration, not deterministic demo mode.
+- [x] Confirm the API key is server-side and absent from source, browser output, screenshots, and commit history.
+- [x] Confirm loading, empty-input, and API-error states are understandable.
+- [x] Confirm no real student information is used.
 
 ## 2. Repository
 
-- [ ] Push the latest tested commit.
+- [x] Push the latest tested commit.
 - [ ] Choose one accepted access path:
-  - [ ] Make the repository public and include an appropriate license; **or**
+  - [x] Make the repository public and include an appropriate license; **or**
   - [ ] Keep it private and share it with `testing@devpost.com` and `build-week-event@openai.com`.
 - [ ] Verify the repository URL in a private/incognito browser window.
-- [ ] Confirm the README includes zero-dependency Node 22 setup, sample data, run instructions, Codex's role, key human decisions, and GPT-5.6 Terra's role.
-- [ ] Remove any inaccurate technology, feature, or deployment claim from the README and Devpost copy.
-- [ ] Confirm `.env`, `.env.local`, API keys, and private files are ignored.
+- [x] Confirm the README includes zero-dependency Node 22 setup, sample data, run instructions, Codex's role, key human decisions, and GPT-5.6 Terra's role.
+- [x] Remove any inaccurate technology, feature, or deployment claim from the README and Devpost copy.
+- [x] Confirm `.env`, `.env.local`, API keys, and private files are ignored.
 
 ## 3. Demo video
 
-- [ ] Follow `docs/DEMO_SCRIPT.md` and record the working project.
-- [ ] Keep the video below 3:00.
-- [ ] Show the project actually running, not only slides or mockups.
-- [ ] Explain in the audio how **Codex** was used.
-- [ ] Explain in the audio how **GPT-5.6** was used.
-- [ ] Verify no keys, personal information, notifications, or private tabs are visible.
+- [x] Generate a 1080p video at `output/video/pathfinder-demo.mp4` with disclosed AI narration.
+- [x] Follow `docs/DEMO_SCRIPT.md` and record the working project.
+- [x] Keep the video below 3:00.
+- [x] Show the project actually running, not only slides or mockups.
+- [x] Explain in the audio how **Codex** was used.
+- [x] Explain in the audio how **GPT-5.6** was used.
+- [x] Verify no keys, personal information, notifications, or private tabs are visible.
 - [ ] Upload to YouTube and set visibility to **Public**.
 - [ ] Watch the uploaded version once and verify audio, legibility, and duration.
 - [ ] Open the video URL in a private/incognito window.

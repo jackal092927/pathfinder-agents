@@ -145,6 +145,7 @@ The Build Week demonstration should be run in the interface's live GPT-5.6 Terra
 - `tests/smoke.mjs` — zero-dependency end-to-end API smoke test
 - `docs/DEVPOST_SUBMISSION.md` — copy-ready submission text
 - `docs/DEMO_SCRIPT.md` — a recording script under three minutes
+- `docs/YOUTUBE_UPLOAD.md` — copy-ready public-video title and description
 - `docs/SUBMISSION_CHECKLIST.md` — final submission checklist
 
 ## Status
