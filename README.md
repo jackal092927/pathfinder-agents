@@ -6,6 +6,8 @@ Pathfinder turns a student's broad goal—such as “I want to explore AI for ed
 
 Built for the **Education** track of [OpenAI Build Week](https://openai.devpost.com/).
 
+**[Try the interactive demo](https://jackal092927.github.io/pathfinder-agents/)** · [Submission materials](docs/DEVPOST_SUBMISSION.md)
+
 ## Why Pathfinder
 
 Students often know the direction they want to move in but not the next concrete step. Useful guidance is scattered across course catalogs, research pages, advising resources, and informal advice. A single generated answer can sound confident while overlooking prerequisites, workload, or uncertainty.
@@ -98,7 +100,7 @@ The repository includes a Vercel-compatible handler at `api/plan.mjs` and static
 
 Deployment is optional for local judging; the repository contains the setup path needed to run the project.
 
-The GitHub Pages link is a clearly labeled deterministic product demo because static hosting cannot protect an API key or run the server-side orchestration. Use local live mode to evaluate or record the GPT-5.6 workflow.
+The [GitHub Pages link](https://jackal092927.github.io/pathfinder-agents/) is a clearly labeled deterministic product demo because static hosting cannot protect an API key or run the server-side orchestration. Use local live mode to evaluate or record the GPT-5.6 workflow.
 
 ## How Codex and GPT-5.6 were used
 

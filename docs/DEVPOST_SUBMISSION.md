@@ -22,7 +22,9 @@ https://github.com/jackal092927/pathfinder-agents
 
 **Demo / try-it URL**
 
-[ADD DEPLOYED DEMO URL, OR WRITE “Run locally from the repository”]
+https://jackal092927.github.io/pathfinder-agents/
+
+The public URL is a clearly labeled deterministic interaction demo. Run the repository locally with `OPENAI_API_KEY` to evaluate the live GPT-5.6 Terra multi-agent workflow.
 
 **Public YouTube video**
 

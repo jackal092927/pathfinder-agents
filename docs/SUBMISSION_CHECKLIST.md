@@ -5,7 +5,7 @@ Official deadline: **Tuesday, July 21, 2026 at 5:00 PM Pacific / 8:00 PM Eastern
 ## Fill these first
 
 - **Repository:** https://github.com/jackal092927/pathfinder-agents
-- **Working demo:** [ADD URL OR “local setup in README”]
+- **Working demo:** https://jackal092927.github.io/pathfinder-agents/ (deterministic public UI; live GPT-5.6 setup in README)
 - **Public YouTube video:** [ADD URL]
 - **Codex `/feedback` Session ID:** [ADD ID]
 - **Devpost draft/project page:** [ADD URL]
