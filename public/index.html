@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Pathfinder convenes a small AI advising team to turn a student's research goal into a grounded four-week launch plan."
+    />
+    <title>Pathfinder — Student research, made startable</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23184f91'/%3E%3Cpath d='M18 42V31M32 42V18M46 42V26' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='42' r='3' fill='%23f0b544'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#case-form">Skip to student profile</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Pathfinder home">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span>Pathfinder</span>
+      </a>
+      <div class="header-meta">
+        <span class="edition">Build Week ’26</span>
+        <span class="system-status"><i></i> Team ready</span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-kicker">A student research case conference</div>
+        <h1 id="page-title">Turn “I want to do research” into a first move.</h1>
+        <p>
+          Four AI specialists examine one student goal from different angles, then
+          agree on a grounded plan a mentor can review.
+        </p>
+        <div class="principle-row" aria-label="Product principles">
+          <span>Student-led</span>
+          <span>Evidence-aware</span>
+          <span>Human-reviewed</span>
+        </div>
+      </section>
+
+      <section class="workbench" aria-label="Pathfinder planning workbench">
+        <aside class="intake-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="step-label">Student profile</span>
+              <h2>What are you trying to begin?</h2>
+            </div>
+            <button class="text-button" id="load-example" type="button">Load example</button>
+          </div>
+
+          <form id="case-form">
+            <label class="field field-wide">
+              <span>Your goal</span>
+              <textarea
+                id="goal"
+                name="goal"
+                rows="5"
+                required
+                maxlength="900"
+                placeholder="I want to explore…"
+              >I’m a transfer student interested in AI and education. I want to finish a small first research project this semester and learn how to approach a faculty mentor.</textarea>
+              <small><b id="goal-count">153</b>/900</small>
+            </label>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Current stage</span>
+                <select id="level" name="level">
+                  <option>Undergraduate</option>
+                  <option>Graduate student</option>
+                  <option>Career changer</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Weekly time</span>
+                <select id="time" name="time">
+                  <option value="3 hours">3 hours</option>
+                  <option value="6 hours" selected>6 hours</option>
+                  <option value="10 hours">10 hours</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>What you already know</span>
+              <input
+                id="skills"
+                name="skills"
+                maxlength="300"
+                value="Basic Python, one statistics course, curious about learning science"
+                placeholder="Courses, tools, or lived experience"
+              />
+            </label>
+
+            <label class="field">
+              <span>Real-life constraints</span>
+              <input
+                id="context"
+                name="context"
+                maxlength="300"
+                value="First semester after transferring; commuting and working part-time"
+                placeholder="Schedule, access, confidence, or other constraints"
+              />
+            </label>
+
+            <button class="primary-button" id="convene" type="submit">
+              <span>Convene the advising team</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h13M13 6l6 6-6 6" />
+              </svg>
+            </button>
+            <p class="privacy-note">
+              Use a fictional or de-identified profile. Pathfinder supports — and
+              never replaces — faculty and advisor judgment.
+            </p>
+          </form>
+        </aside>
+
+        <section class="conference-panel" aria-live="polite">
+          <div class="conference-topline">
+            <div>
+              <span class="step-label">Case conference</span>
+              <h2 id="conference-title">Four perspectives, one plan</h2>
+            </div>
+            <span class="run-mode" id="run-mode">Waiting for a case</span>
+          </div>
+
+          <div class="conference-table" id="conference-table">
+            <div class="table-axis" aria-hidden="true"></div>
+            <article class="agent-card" data-agent="goal">
+              <div class="agent-index">01</div>
+              <div>
+                <h3>Goal Mapper</h3>
+                <p>Clarifies the question and defines a finish line.</p>
+              </div>
+              <span class="agent-state">Ready</span>
+            </article>
+            <article class="agent-card" data-agent="scout">
+              <div class="agent-index">02</div>
+              <div>
+                <h3>Path Scout</h3>
+                <p>Finds a small learning-to-research pathway.</p>
+              </div>
+              <span class="agent-state">Ready</span>
+            </article>
+            <article class="agent-card" data-agent="critic">
+              <div class="agent-index">03</div>
+              <div>
+                <h3>Reality Checker</h3>
+                <p>Tests workload, assumptions, and student safety.</p>
+              </div>
+              <span class="agent-state">Ready</span>
+            </article>
+            <article class="agent-card synthesis" data-agent="synthesis">
+              <div class="agent-index">04</div>
+              <div>
+                <h3>Pathway Editor</h3>
+                <p>Reconciles the team into one mentor-ready plan.</p>
+              </div>
+              <span class="agent-state">Ready</span>
+            </article>
+            <div class="table-center" aria-hidden="true">
+              <span>Shared<br />case</span>
+            </div>
+          </div>
+
+          <div class="empty-state" id="empty-state">
+            <div class="empty-rule"></div>
+            <p>
+              Add a student goal and convene the team. You’ll see each specialist’s
+              contribution before the shared plan.
+            </p>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <header class="result-header">
+              <div>
+                <span class="result-eyebrow">The team recommends</span>
+                <h2 id="plan-title"></h2>
+                <p id="plan-fit"></p>
+              </div>
+              <button class="copy-button" id="copy-plan" type="button">Copy plan</button>
+            </header>
+
+            <section class="first-move">
+              <span>Do this first</span>
+              <p id="first-move"></p>
+            </section>
+
+            <section class="agent-findings" aria-labelledby="findings-title">
+              <div class="section-label" id="findings-title">What each specialist noticed</div>
+              <div class="finding-grid" id="finding-grid"></div>
+            </section>
+
+            <section class="plan-section" aria-labelledby="plan-heading">
+              <div class="section-label" id="plan-heading">Four-week launch path</div>
+              <div class="week-list" id="week-list"></div>
+            </section>
+
+            <div class="result-columns">
+              <section class="result-block" aria-labelledby="opportunities-heading">
+                <div class="section-label" id="opportunities-heading">Good next settings</div>
+                <div id="opportunity-list"></div>
+              </section>
+              <section class="result-block" aria-labelledby="questions-heading">
+                <div class="section-label" id="questions-heading">Bring to a human advisor</div>
+                <ul class="question-list" id="question-list"></ul>
+              </section>
+            </div>
+
+            <section class="email-card" aria-labelledby="email-heading">
+              <div class="email-topline">
+                <div>
+                  <div class="section-label" id="email-heading">Faculty outreach draft</div>
+                  <strong id="email-subject"></strong>
+                </div>
+                <span>Review before sending</span>
+              </div>
+              <p id="email-body"></p>
+            </section>
+
+            <footer class="result-footer">
+              <div id="guardrails"></div>
+              <p id="generation-meta"></p>
+            </footer>
+          </div>
+
+          <div class="error-card" id="error-card" hidden>
+            <strong>The team could not finish this case.</strong>
+            <p id="error-message">Check the server and try again.</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="method-strip" aria-label="How Pathfinder works">
+        <span>One student goal</span>
+        <i></i>
+        <span>Three independent readings</span>
+        <i></i>
+        <span>One reconciled plan</span>
+        <small>Powered by GPT‑5.6 • Built with Codex</small>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Pathfinder is an educational planning prototype.</span>
+      <span>No institutional affiliation. No student records required.</span>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
