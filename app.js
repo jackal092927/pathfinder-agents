@@ -209,7 +209,110 @@ function renderPlan(data) {
   result.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function offlineDemoPlan(profile) {
+  const availableHours = text(profile.time, "6 hours");
+  return {
+    mode: "demo",
+    model: "Guided demo scenario",
+    generatedAt: new Date().toISOString(),
+    student: {
+      headline: "A four-week AI-for-education research launch",
+      summary: `A small, mentor-reviewable pathway shaped around ${availableHours} per week and the student's current foundation.`,
+    },
+    agents: [
+      {
+        id: "goal-mapper",
+        name: "Goal Mapper",
+        role: "Goal framing",
+        status: "complete",
+        finding: "The strongest finish line is a reproducible mini-study and a one-page mentor brief—not a full original research study.",
+      },
+      {
+        id: "path-scout",
+        name: "Path Scout",
+        role: "Path design",
+        status: "complete",
+        finding: "A public learning dataset or an accessible paper replication can connect basic Python skills to a credible first artifact.",
+      },
+      {
+        id: "feasibility-critic",
+        name: "Feasibility & Safety Critic",
+        role: "Reality check",
+        status: "complete",
+        finding: "Keep the project to one question and public data. Verify faculty fit and institutional requirements with a human.",
+      },
+    ],
+    plan: {
+      title: "From curiosity to a mentor-ready mini-study",
+      whyItFits: "This route produces visible evidence of initiative without requiring access to student records, a lab position, or a large time commitment.",
+      firstMove: "Spend 20 minutes writing three questions about how people learn with AI, then circle the one you could investigate with public data.",
+      weeks: [
+        {
+          week: 1,
+          label: "Scope",
+          objective: "Choose one safe, answerable question.",
+          actions: ["Read two accessible project summaries", "Choose one public dataset or toy example", "Write a five-sentence project sketch"],
+        },
+        {
+          week: 2,
+          label: "Reproduce",
+          objective: "Build a small baseline notebook.",
+          actions: ["Load and describe the data", "Reproduce one simple analysis", "Record assumptions and unresolved questions"],
+        },
+        {
+          week: 3,
+          label: "Probe",
+          objective: "Change one variable and compare the result.",
+          actions: ["Define one comparison", "Make one clear chart", "Write the most important limitation"],
+        },
+        {
+          week: 4,
+          label: "Share",
+          objective: "Prepare a mentor-ready research brief.",
+          actions: ["Summarize the question, method, and result", "Link the reproducible notebook", "Ask a faculty mentor for one specific kind of feedback"],
+        },
+      ],
+      opportunities: [
+        {
+          label: "Faculty office hours",
+          reason: "A low-pressure place to test whether the question is meaningful and appropriately scoped.",
+          nextStep: "Bring the one-page brief and ask for one recommended adjustment.",
+        },
+        {
+          label: "Undergraduate research programs",
+          reason: "Structured programs can offer mentorship, peer support, and clearer expectations.",
+          nextStep: "Verify current opportunities through official university pages.",
+        },
+        {
+          label: "Course-based project",
+          reason: "A class assignment can become the first version of a research artifact with instructor approval.",
+          nextStep: "Ask whether an upcoming assignment can use this question and public data.",
+        },
+      ],
+      questionsForAdvisor: [
+        "Is this question small enough for a first four-week project?",
+        "Which prerequisite or method should I learn before going further?",
+        "Which official campus resource should I verify next?",
+      ],
+      emailDraft: {
+        subject: "A small AI-and-education project I’d value your feedback on",
+        body: "Hello Professor,\n\nI’m developing a small first project about AI and learning using public data. I have scoped it as a four-week replication or mini-analysis and prepared a one-page outline. Would you be willing to suggest one adjustment that would make the question more useful or realistic?\n\nThank you,",
+      },
+      guardrails: [
+        "Verify current requirements through official sources",
+        "Use public, synthetic, or properly de-identified data",
+        "Review the plan and outreach with a human mentor",
+      ],
+    },
+  };
+}
+
 async function requestPlan(profile) {
+  if (window.location.hostname.endsWith("github.io")) {
+    await new Promise((resolve) => window.setTimeout(resolve, 3200));
+    return offlineDemoPlan(profile);
+  }
+
   const response = await fetch("/api/plan", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
