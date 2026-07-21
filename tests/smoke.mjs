@@ -81,6 +81,11 @@ function assertObject(value, label) {
   assert.ok(value && typeof value === "object" && !Array.isArray(value), `${label} should be an object`);
 }
 
+function assertNonEmptyString(value, label) {
+  assert.equal(typeof value, "string", `${label} should be a string`);
+  assert.ok(value.trim(), `${label} should not be empty`);
+}
+
 async function run() {
   await startLocalServer();
 
@@ -120,7 +125,83 @@ async function run() {
 
   assertObject(generated.body.plan, "plan");
   assert.ok(JSON.stringify(generated.body.plan).length > 300, "the synthesized plan should be substantive");
+  assert.equal(Object.hasOwn(generated.body, "circle"), false, "legacy requests should not include circle data");
   console.log(`✓ plan generation (${generated.body.mode} mode, ${agentContributions.length} agents)`);
+
+  const circleGenerated = await requestJson("/api/plan", {
+    method: "POST",
+    body: JSON.stringify({ ...studentBrief, collaborationMode: "circle" }),
+  });
+
+  assert.equal(circleGenerated.response.status, 200);
+  assertObject(circleGenerated.body.student, "circle response student");
+  assertObject(circleGenerated.body.plan, "circle response plan");
+  assert.ok(Array.isArray(circleGenerated.body.agents), "circle response should retain agent contributions");
+
+  const circle = circleGenerated.body.circle;
+  assertObject(circle, "circle");
+  assert.equal(circle.schemaVersion, 1);
+  assert.equal(circle.mode, "synthetic-demo");
+  assert.equal(circle.topic, studentBrief.goal);
+  assertNonEmptyString(circle.id, "circle.id");
+  assertNonEmptyString(circle.title, "circle.title");
+
+  assert.ok(Array.isArray(circle.participants) && circle.participants.length >= 3);
+  const participantIds = new Set();
+  for (const [index, participant] of circle.participants.entries()) {
+    assertObject(participant, `circle.participants[${index}]`);
+    assertNonEmptyString(participant.id, `circle.participants[${index}].id`);
+    assertNonEmptyString(participant.name, `circle.participants[${index}].name`);
+    assertNonEmptyString(participant.role, `circle.participants[${index}].role`);
+    assert.equal(participant.synthetic, true, "demo circle participants should be explicitly synthetic");
+    assert.equal(participantIds.has(participant.id), false, "participant IDs should be unique");
+    participantIds.add(participant.id);
+  }
+
+  assert.ok(Array.isArray(circle.contributions) && circle.contributions.length >= 3);
+  for (const [index, contribution] of circle.contributions.entries()) {
+    assertObject(contribution, `circle.contributions[${index}]`);
+    assertNonEmptyString(contribution.id, `circle.contributions[${index}].id`);
+    assertNonEmptyString(contribution.kind, `circle.contributions[${index}].kind`);
+    assertNonEmptyString(contribution.title, `circle.contributions[${index}].title`);
+    assertNonEmptyString(contribution.text, `circle.contributions[${index}].text`);
+    assert.ok(
+      participantIds.has(contribution.participantId),
+      `circle.contributions[${index}] should reference a participant`,
+    );
+  }
+
+  assert.ok(Array.isArray(circle.agreements) && circle.agreements.length >= 2);
+  circle.agreements.forEach((agreement, index) =>
+    assertNonEmptyString(agreement, `circle.agreements[${index}]`),
+  );
+
+  assert.ok(Array.isArray(circle.openQuestions) && circle.openQuestions.length >= 2);
+  circle.openQuestions.forEach((question, index) => {
+    assertNonEmptyString(question, `circle.openQuestions[${index}]`);
+    assert.ok(
+      circleGenerated.body.plan.questionsForAdvisor.includes(question),
+      `circle.openQuestions[${index}] should come from the synthesized plan`,
+    );
+  });
+
+  const planActions = new Set(
+    circleGenerated.body.plan.weeks.flatMap((week) => (Array.isArray(week.actions) ? week.actions : [])),
+  );
+  assert.ok(Array.isArray(circle.assignments) && circle.assignments.length >= 3);
+  for (const [index, assignment] of circle.assignments.entries()) {
+    assertObject(assignment, `circle.assignments[${index}]`);
+    assertNonEmptyString(assignment.id, `circle.assignments[${index}].id`);
+    assertNonEmptyString(assignment.task, `circle.assignments[${index}].task`);
+    assert.match(assignment.timing, /^Week [1-4]$/);
+    assert.equal(assignment.status, "next");
+    assert.ok(
+      participantIds.has(assignment.participantId),
+      `circle.assignments[${index}] should reference a participant`,
+    );
+    assert.ok(planActions.has(assignment.task), `circle.assignments[${index}] should come from the plan`);
+  }
+  console.log(`✓ research circle (${circle.participants.length} synthetic participants)`);
 
   const invalid = await requestJson("/api/plan", {
     method: "POST",
@@ -131,6 +212,14 @@ async function run() {
   assert.equal(typeof invalid.body.error.code, "string");
   assert.equal(typeof invalid.body.error.message, "string");
   console.log("✓ invalid student brief is rejected");
+
+  const invalidCircle = await requestJson("/api/plan", {
+    method: "POST",
+    body: JSON.stringify({ collaborationMode: "circle", hoursPerWeek: 4 }),
+  });
+  assert.equal(invalidCircle.response.status, 400);
+  assert.equal(invalidCircle.body.error?.code, "GOAL_REQUIRED");
+  console.log("✓ invalid circle brief uses the existing validation contract");
 
   const wrongMethod = await requestJson("/api/plan");
   assert.equal(wrongMethod.response.status, 405);

@@ -32,7 +32,7 @@ The public URL is a clearly labeled deterministic interaction demo. Run the repo
 
 **Codex `/feedback` Session ID**
 
-[ADD SESSION ID FROM THE CODEX SESSION THAT BUILT MOST CORE FUNCTIONALITY]
+019f870c-54f5-7a02-91fb-4284a18eb9b6
 
 ## Short description
 

@@ -565,6 +565,79 @@ function createDemoPlan(student) {
   };
 }
 
+function createResearchCircle(student, result) {
+  const plan = result.plan;
+  const participants = [
+    {
+      id: "question-framer",
+      name: "Avery Chen",
+      role: "Question Framer",
+      synthetic: true,
+    },
+    {
+      id: "evidence-scout",
+      name: "Jordan Lee",
+      role: "Evidence Scout",
+      synthetic: true,
+    },
+    {
+      id: "critical-reviewer",
+      name: "Priya Shah",
+      role: "Critical Reviewer",
+      synthetic: true,
+    },
+  ];
+  const opportunity = plan.opportunities[0];
+  const guardrail = plan.guardrails[0];
+
+  return {
+    schemaVersion: 1,
+    id: "research-circle-demo",
+    title: `${shortGoal(student.goal)} Research Circle`,
+    mode: "synthetic-demo",
+    topic: student.goal,
+    participants,
+    contributions: [
+      {
+        id: "working-question",
+        participantId: "question-framer",
+        kind: "proposal",
+        title: "Working question",
+        text: `I suggest we begin with the shared first move: ${plan.firstMove}`,
+      },
+      {
+        id: "resource-lead",
+        participantId: "evidence-scout",
+        kind: "resource-lead",
+        title: "Evidence to find",
+        text: `I would investigate ${opportunity.label} because ${opportunity.reason} Next step: ${opportunity.nextStep}`,
+      },
+      {
+        id: "scope-challenge",
+        participantId: "critical-reviewer",
+        kind: "challenge",
+        title: "Scope check",
+        text: `Before expanding the project, we should apply this boundary: ${guardrail}`,
+      },
+    ],
+    agreements: [
+      `Keep the shared sprint bounded: ${plan.whyItFits}`,
+      `Begin with one common action before adding work: ${plan.firstMove}`,
+    ],
+    openQuestions: plan.questionsForAdvisor.slice(0, 3),
+    assignments: participants.map((participant, index) => {
+      const week = plan.weeks[index];
+      return {
+        id: `task-${index + 1}`,
+        participantId: participant.id,
+        task: week.actions[0],
+        timing: `Week ${week.week}`,
+        status: "next",
+      };
+    }),
+  };
+}
+
 export async function buildPlan(student, options = {}) {
   const apiKey = options.apiKey ?? process.env.OPENAI_API_KEY;
   if (!apiKey) return createDemoPlan(student);
@@ -592,7 +665,11 @@ export default async function handler(req, res) {
     const body = await readBody(req);
     const student = normalizeInput(body);
     const result = await buildPlan(student);
-    return sendJson(res, 200, result, { "x-pathfinder-mode": result.mode });
+    const payload =
+      body.collaborationMode === "circle"
+        ? { ...result, circle: createResearchCircle(student, result) }
+        : result;
+    return sendJson(res, 200, payload, { "x-pathfinder-mode": result.mode });
   } catch (error) {
     if (error instanceof RequestError) {
       return sendJson(res, error.status, { error: { code: error.code, message: error.message } });
@@ -602,4 +679,4 @@ export default async function handler(req, res) {
   }
 }
 
-export { MODEL, createDemoPlan, normalizeInput, validateSynthesis };
+export { MODEL, createDemoPlan, createResearchCircle, normalizeInput, validateSynthesis };

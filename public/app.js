@@ -9,9 +9,34 @@ const emptyState = document.querySelector("#empty-state");
 const result = document.querySelector("#result");
 const errorCard = document.querySelector("#error-card");
 const copyButton = document.querySelector("#copy-plan");
+const collaborationModeInput = document.querySelector("#collaboration-mode");
+const circleSection = document.querySelector("#research-circle");
+const circleStatus = document.querySelector("#circle-status");
+const circleQuestion = document.querySelector("#circle-question");
+const circleContributions = document.querySelector("#circle-contributions");
+const circleCoachPrompt = document.querySelector("#circle-coach-prompt");
+const circleAgreements = document.querySelector("#circle-agreements");
+const circleOpenQuestions = document.querySelector("#circle-open-questions");
+const circleAssignments = document.querySelector("#circle-assignments");
+const circleForm = document.querySelector("#circle-form");
+const circleKind = document.querySelector("#circle-kind");
+const circleNote = document.querySelector("#circle-note");
+const circleError = document.querySelector("#circle-error");
 
 const agentCards = [...document.querySelectorAll(".agent-card")];
 let lastPlanText = "";
+let lastCircleText = "";
+let activeCircle = null;
+let sessionContributions = [];
+
+const circleKindLabels = {
+  proposal: "Question",
+  question: "Question",
+  "resource-lead": "Evidence",
+  evidence: "Evidence",
+  challenge: "Challenge",
+  connection: "Connection",
+};
 
 const sample = {
   goal: "I’m a transfer student interested in AI and education. I want to finish a small first research project this semester and learn how to approach a faculty mentor.",

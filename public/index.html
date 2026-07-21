@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Pathfinder convenes a small AI advising team to turn a student's research goal into a grounded four-week launch plan."
+      content="Pathfinder combines an AI advising team with a guided student research circle to turn a broad goal into a shared four-week launch plan."
     />
     <title>Pathfinder — Student research, made startable</title>
     <link
@@ -38,15 +38,15 @@
 
     <main id="top">
       <section class="intro" aria-labelledby="page-title">
-        <div class="intro-kicker">A student research case conference</div>
-        <h1 id="page-title">Turn “I want to do research” into a first move.</h1>
+        <div class="intro-kicker">An AI-guided student research circle</div>
+        <h1 id="page-title">Turn “I want to do research” into a plan people can build together.</h1>
         <p>
-          Four AI specialists examine one student goal from different angles, then
-          agree on a grounded plan a mentor can review.
+          AI specialists shape one student goal into a grounded path. Then peers
+          question the scope, add evidence, and agree on work a mentor can review.
         </p>
         <div class="principle-row" aria-label="Product principles">
           <span>Student-led</span>
-          <span>Evidence-aware</span>
+          <span>Peer-challenged</span>
           <span>Human-reviewed</span>
         </div>
       </section>
@@ -116,6 +116,14 @@
               />
             </label>
 
+            <label class="circle-option" for="collaboration-mode">
+              <input id="collaboration-mode" name="collaborationMode" type="checkbox" checked />
+              <span>
+                <strong>Add a Research Circle</strong>
+                <small>Three synthetic peers will frame, source, and challenge the plan.</small>
+              </span>
+            </label>
+
             <button class="primary-button" id="convene" type="submit">
               <span>Convene the advising team</span>
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -129,13 +137,13 @@
           </form>
         </aside>
 
-        <section class="conference-panel" aria-live="polite">
+        <section class="conference-panel">
           <div class="conference-topline">
             <div>
               <span class="step-label">Case conference</span>
               <h2 id="conference-title">Four perspectives, one plan</h2>
             </div>
-            <span class="run-mode" id="run-mode">Waiting for a case</span>
+            <span class="run-mode" id="run-mode" role="status" aria-live="polite">Waiting for a case</span>
           </div>
 
           <div class="conference-table" id="conference-table">
@@ -189,7 +197,7 @@
             <header class="result-header">
               <div>
                 <span class="result-eyebrow">The team recommends</span>
-                <h2 id="plan-title"></h2>
+                <h2 id="plan-title" tabindex="-1"></h2>
                 <p id="plan-fit"></p>
               </div>
               <button class="copy-button" id="copy-plan" type="button">Copy plan</button>
@@ -205,8 +213,96 @@
               <div class="finding-grid" id="finding-grid"></div>
             </section>
 
+            <section class="research-circle" id="research-circle" aria-labelledby="circle-title" hidden>
+              <header class="circle-heading">
+                <div>
+                  <div class="section-label">Student collaboration layer · synthetic demo</div>
+                  <h3 id="circle-title">Students challenge the plan before they share it.</h3>
+                  <p>
+                    Each peer owns a different kind of contribution. The AI facilitator
+                    asks and summarizes; students keep the judgment.
+                  </p>
+                </div>
+                <span class="circle-status" id="circle-status" role="status" aria-live="polite"></span>
+              </header>
+
+              <div class="circle-question">
+                <span>Shared question</span>
+                <p id="circle-question"></p>
+              </div>
+
+              <div class="circle-layout">
+                <div class="discussion-ledger">
+                  <ol id="circle-contributions" aria-label="Student contributions"></ol>
+                  <aside class="coach-intervention" aria-labelledby="coach-label">
+                    <span id="coach-label">AI facilitator</span>
+                    <p id="circle-coach-prompt"></p>
+                  </aside>
+                </div>
+
+                <aside class="circle-brief" aria-labelledby="circle-brief-title">
+                  <div class="brief-topline">
+                    <div>
+                      <span class="section-label">Working synthesis</span>
+                      <h4 id="circle-brief-title">Shared brief</h4>
+                    </div>
+                    <span>Draft · not a vote</span>
+                  </div>
+                  <div class="brief-group">
+                    <strong>Agreement so far</strong>
+                    <ul id="circle-agreements"></ul>
+                  </div>
+                  <div class="brief-group unresolved">
+                    <strong>Still unresolved</strong>
+                    <ul id="circle-open-questions"></ul>
+                  </div>
+                  <div class="brief-group">
+                    <strong>Next owners</strong>
+                    <ul class="assignment-list" id="circle-assignments"></ul>
+                  </div>
+                </aside>
+              </div>
+
+              <form class="circle-composer" id="circle-form">
+                <div class="composer-heading">
+                  <div>
+                    <span class="section-label">Your turn</span>
+                    <h4>Add a perspective</h4>
+                  </div>
+                  <p>Stored only in this browser session.</p>
+                </div>
+                <div class="composer-fields">
+                  <label>
+                    <span>Contribution type</span>
+                    <select id="circle-kind" name="circleKind">
+                      <option value="question">Question</option>
+                      <option value="evidence">Evidence</option>
+                      <option value="challenge">Challenge</option>
+                      <option value="connection">Connection</option>
+                    </select>
+                  </label>
+                  <label class="composer-note">
+                    <span>Your note</span>
+                    <textarea
+                      id="circle-note"
+                      name="circleNote"
+                      rows="2"
+                      minlength="8"
+                      maxlength="360"
+                      aria-describedby="circle-note-help"
+                      placeholder="What should the group consider next?"
+                      required
+                    ></textarea>
+                  </label>
+                  <button type="submit">Add to the ledger</button>
+                </div>
+                <small id="circle-note-help">Add a question, source lead, connection, or constructive challenge.</small>
+                <p class="composer-error" id="circle-error" role="alert" hidden></p>
+              </form>
+            </section>
+
             <section class="plan-section" aria-labelledby="plan-heading">
-              <div class="section-label" id="plan-heading">Four-week launch path</div>
+              <div class="section-label" id="plan-heading">Shared four-week launch path</div>
               <div class="week-list" id="week-list"></div>
             </section>
 
@@ -248,9 +344,9 @@
       <section class="method-strip" aria-label="How Pathfinder works">
         <span>One student goal</span>
         <i></i>
-        <span>Three independent readings</span>
+        <span>Peer + specialist review</span>
         <i></i>
-        <span>One reconciled plan</span>
+        <span>One shared plan</span>
         <small>Powered by GPT‑5.6 • Built with Codex</small>
       </section>
     </main>
