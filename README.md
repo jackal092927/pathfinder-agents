@@ -98,6 +98,8 @@ The repository includes a Vercel-compatible handler at `api/plan.mjs` and static
 
 Deployment is optional for local judging; the repository contains the setup path needed to run the project.
 
+The GitHub Pages link is a clearly labeled deterministic product demo because static hosting cannot protect an API key or run the server-side orchestration. Use local live mode to evaluate or record the GPT-5.6 workflow.
+
 ## How Codex and GPT-5.6 were used
 
 ### Codex during development
