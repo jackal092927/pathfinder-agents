@@ -28,7 +28,7 @@ The public URL is a clearly labeled deterministic interaction demo. Run the repo
 
 **Public YouTube video**
 
-[ADD PUBLIC YOUTUBE URL]
+https://youtu.be/hoB5-kQkIrk
 
 **Codex `/feedback` Session ID**
 
