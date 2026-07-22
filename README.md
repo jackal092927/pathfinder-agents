@@ -1,12 +1,17 @@
 # Pathfinder
 
-**A multi-agent research and learning pathway planner for students.**
+**A multi-agent research and learning pathway planner with an optional, AI-guided Research Circle.**
 
-Pathfinder turns a student's broad goal—such as “I want to explore AI for education this semester”—into a realistic, reviewable action plan. Instead of asking one model for a generic answer, Pathfinder gives several specialized agents distinct responsibilities, lets them challenge one another's assumptions, and synthesizes their work into one coherent pathway.
+Pathfinder turns a student's broad goal—such as “I want to explore AI for education this semester”—into a realistic, reviewable action plan. Instead of asking one model for a generic answer, Pathfinder gives several specialized agents distinct responsibilities, lets them challenge one another's assumptions, and synthesizes their work into one coherent pathway. A student can also enable a Research Circle that places the plan into a structured, explicitly synthetic peer discussion before it is shared with a mentor.
 
 Built for the **Education** track of [OpenAI Build Week](https://openai.devpost.com/).
 
 **[Try the interactive demo](https://jackal092927.github.io/pathfinder-agents/)** · [Submission materials](docs/DEVPOST_SUBMISSION.md)
+
+## Demo videos
+
+- **Official Build Week submission demo (submitted July 21, 2026):** [Watch the submitted demo](https://youtu.be/hoB5-kQkIrk)
+- **Latest product demo (post-deadline update):** [Pathfinder Research Circle — Updated Product Demo](https://youtu.be/0Ulrd_lnjSA)
 
 ## Why Pathfinder
 
@@ -20,6 +25,7 @@ Pathfinder is designed around a small “student success case conference.” Eac
 2. Three specialist agents work in parallel on goal framing, path design, and feasibility.
 3. A final synthesizer reconciles their structured contributions.
 4. The app produces a student-friendly pathway with milestones, immediate next actions, and items that require human confirmation.
+5. If the student enables the Research Circle, the app adds three synthetic peer perspectives, an AI facilitator prompt, and a shared collaboration brief.
 
 The output is intentionally practical: students should leave with something they can begin this week, not another wall of advice.
 
@@ -34,6 +40,22 @@ The output is intentionally practical: students should leave with something they
 
 This separation makes disagreement useful. The planner can propose an ambitious path, while the critic can reduce its scope or flag that an institutional detail must be confirmed by a person.
 
+## Optional Research Circle
+
+The Research Circle is a guided collaboration prototype layered on top of the completed plan. It is optional: disabling **Add a Research Circle** preserves the original individual planning flow. When enabled, it displays three fictional peer roles, each visibly labeled as a synthetic student:
+
+| Synthetic peer role | Contribution to the ledger |
+| --- | --- |
+| Question Framer | Turns the first move into a bounded working question |
+| Evidence Scout | Identifies an evidence or public-resource lead from the plan |
+| Critical Reviewer | Adds a constructive challenge based on a guardrail or scope boundary |
+
+Their Question, Evidence, and Challenge entries appear in a numbered discussion ledger. An AI facilitator prompt asks the group to examine an unresolved question and name evidence that could change its mind. Alongside the ledger, a working brief keeps three things distinct: working agreements, open questions that still require judgment, and next-owner assignments derived from the four-week plan.
+
+The current student can add a Question, Evidence, Challenge, or Connection to the ledger. That note is held only in the current browser-page session, is included when the plan is copied, and is cleared by a reload or a new run. Adding it does not trigger another model call or automatically rewrite the shared brief; the interface marks that human synthesis is still required.
+
+This is an interaction model for future student collaboration, not a claim of deployed multiplayer infrastructure. The prototype has no real student accounts, shared rooms, invitations, real-time synchronization, or cross-session persistence.
+
 ## Architecture
 
 ```mermaid
@@ -46,9 +68,14 @@ flowchart LR
     D --> G
     E --> G
     G --> H["Research Launch Plan"]
+    H --> I{"Research Circle enabled?"}
+    I -->|No| J["Individual plan"]
+    I -->|Yes| K["Synthetic Question / Evidence / Challenge ledger"]
+    K --> L["Facilitator prompt and shared brief"]
+    L --> M["Session-local student contribution"]
 ```
 
-The browser renders the student intake and agent activity. `POST /api/plan` runs three GPT-5.6 Terra specialist calls in parallel, then performs one structured-output synthesis call. A zero-dependency Node server keeps the OpenAI API key away from the browser, serves the static experience, and exposes `GET /api/health` for a quick readiness check. If no key is present or the upstream API is unavailable, a clearly labeled deterministic demo mode preserves a testable UI flow without pretending a live model ran.
+The browser renders the student intake, agent activity, plan, and optional Circle. `POST /api/plan` runs three GPT-5.6 Terra specialist calls in parallel, then performs one structured-output synthesis call. When the request includes `collaborationMode: "circle"`, the response also receives a structured synthetic Circle derived from the synthesized plan; legacy requests remain unchanged. A zero-dependency Node server keeps the OpenAI API key away from the browser, serves the static experience, and exposes `GET /api/health` for a quick readiness check. If no key is present or the upstream API is unavailable, a clearly labeled deterministic demo mode preserves a testable UI flow without pretending a live model ran.
 
 ## Run locally
 
@@ -87,7 +114,7 @@ Use this synthetic profile for a quick evaluation:
 - **Time available:** 5 hours per week for a 4-week launch sprint.
 - **Constraints:** Needs a low-cost plan and a first deliverable within two weeks.
 
-A useful run should produce a scoped first project, sequenced weekly milestones, realistic cautions, questions to confirm with a mentor, and a concrete action the student can take immediately.
+A useful run should produce a scoped first project, sequenced weekly milestones, realistic cautions, questions to confirm with a mentor, and a concrete action the student can take immediately. With the Research Circle enabled, it should also show three explicitly synthetic peer roles, one Question/Evidence/Challenge sequence, a facilitator prompt, a working brief, and a student-added ledger entry that remains local to the current session.
 
 ## Deploy
 
@@ -119,13 +146,16 @@ The Build Week demonstration should be run in the interface's live GPT-5.6 Terra
 - Pathfinder is an educational planning aid, not an academic advisor, counselor, admissions officer, accessibility office, or immigration/legal service.
 - The interface asks for goals and constraints, not student IDs, grades, medical information, or protected education records.
 - The demo uses synthetic data and does not require institutional system access.
+- Research Circle peer names and contributions are explicitly synthetic; they do not represent real classmates or a live group discussion.
 - Recommendations that depend on current courses, policies, faculty availability, or campus services are marked for human verification.
 - The critic is instructed to surface uncertainty and workload risk rather than invent missing facts.
-- Students remain in control: the plan is a draft to edit and discuss with a trusted human.
+- Students remain in control: the plan and Circle brief are drafts to edit and discuss with a trusted human.
 
 ## Current limitations
 
 - The demo does not authenticate users or connect to a student information system.
+- The Research Circle does not yet support real classmates, invitations, comments between devices, real-time synchronization, or persistent rooms. User-added contributions live only in the current page session.
+- Synthetic Circle entries and the facilitator prompt are scaffolds derived from the plan; they are not evidence of a real student consensus.
 - It does not claim that suggested opportunities, policies, or people are currently available.
 - It does not replace source-grounded retrieval from an institution's official catalog and resource pages.
 - Agent specialization improves coverage and inspectability, but it does not eliminate model error.
@@ -133,9 +163,9 @@ The Build Week demonstration should be run in the interface's live GPT-5.6 Terra
 ## Why it fits the judging criteria
 
 - **Technological implementation:** a real, runnable multi-agent workflow with distinct prompts, structured handoffs, critique, and synthesis.
-- **Design:** one focused student journey from uncertainty to an actionable, readable plan.
-- **Potential impact:** makes research and self-directed learning more approachable for students who may not know how to translate interest into a first step.
-- **Quality of the idea:** reframes student guidance as a transparent case conference, where specialized perspectives collaborate and challenge one another instead of producing an opaque one-shot answer.
+- **Design:** one focused student journey from uncertainty to an actionable, readable plan, with an optional structured peer-discussion layer.
+- **Potential impact:** makes research and self-directed learning more approachable while modeling how students can question, source, challenge, and divide the next work.
+- **Quality of the idea:** connects two accountable collaboration patterns: an AI specialist case conference and a student-led Research Circle that preserves unresolved questions rather than manufacturing consensus.
 
 ## Repository guide
 
@@ -150,4 +180,4 @@ The Build Week demonstration should be run in the interface's live GPT-5.6 Terra
 
 ## Status
 
-Pathfinder is a Build Week prototype. It is intentionally narrow, uses synthetic student data, and demonstrates the complete path from student intake to a multi-agent research launch plan.
+Pathfinder is a Build Week prototype. It is intentionally narrow, uses synthetic student data, and demonstrates the complete path from student intake to a multi-agent research launch plan and optional synthetic Research Circle. It does not yet provide a persistent, authenticated multi-student platform.
