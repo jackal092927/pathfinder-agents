@@ -10,8 +10,13 @@ Built for the **Education** track of [OpenAI Build Week](https://openai.devpost.
 
 ## Demo videos
 
-- **Official Build Week submission demo (submitted July 21, 2026):** [Watch the submitted demo](https://youtu.be/hoB5-kQkIrk)
-- **Latest product demo (post-deadline update):** [Pathfinder Research Circle — Updated Product Demo](https://youtu.be/0Ulrd_lnjSA)
+### Latest product demo
+
+[![Watch the Pathfinder Research Circle updated product demo](docs/assets/pathfinder-research-circle-demo.png)](https://youtu.be/0Ulrd_lnjSA)
+
+*Post-deadline product update — click the preview to watch the Research Circle demo on YouTube.*
+
+**Official Build Week submission demo (submitted July 21, 2026):** [Watch the submitted demo](https://youtu.be/hoB5-kQkIrk)
 
 ## Why Pathfinder
 
